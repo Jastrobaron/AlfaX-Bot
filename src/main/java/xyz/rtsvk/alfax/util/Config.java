@@ -122,7 +122,7 @@ public class Config extends LinkedHashMap<String, Object> {
 	 * @throws IOException if the resource cannot be read, or the output file cannot be written to
 	 */
 	public static void copyDefaultConfig(String filename) throws IOException {
-		InputStream resource = Config.class.getResourceAsStream("default-config.properties");
+		InputStream resource = Config.class.getResourceAsStream("/default-config.properties");
 		if (resource == null) throw new FileNotFoundException("Default config file not found!");
 
 		FileOutputStream outFile = new FileOutputStream(filename);

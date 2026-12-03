@@ -51,7 +51,8 @@ public class Main {
 
 		// if the bot is run with --copy-default-config, it will generate a default config file and exit
 		if (config.containsKey("copy-default-config")) {
-			String filename = config.getStringOrDefault("copy-default-config", "default-config.properties");
+			String filename = config.getString("copy-default-config");
+			if (filename.isBlank()) filename = "default-config.properties";
 			Config.copyDefaultConfig(filename);
 			logger.info("Default configuration saved to file '" + filename + "'!");
 			return;
