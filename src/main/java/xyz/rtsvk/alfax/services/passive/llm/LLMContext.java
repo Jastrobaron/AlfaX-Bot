@@ -32,7 +32,6 @@ public class LLMContext {
         }
 
         MessageCreateParams.Builder builder = MessageCreateParams.builder()
-                .maxTokens(1024L)
                 .model(this.model);
         for (IMessage message : history) {
             if (message instanceof UserMessage userMsg) {

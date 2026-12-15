@@ -2,6 +2,7 @@ package xyz.rtsvk.alfax.commands.implementations;
 
 import com.anthropic.client.AnthropicClient;
 import com.anthropic.client.okhttp.AnthropicOkHttpClient;
+import com.anthropic.models.messages.Model;
 import discord4j.common.util.Snowflake;
 import discord4j.core.GatewayDiscordClient;
 import discord4j.core.object.entity.Message;
@@ -86,11 +87,11 @@ public class LLMCommand implements ICommand {
 				Message msg = chat.sendMessage(chunk, refMessageId);
 				if (msg != null) refMessageId = msg.getId();
 			}
-		} catch (Exception exception) {
+		} catch (Exception | Error exception) {
 			chat.sendMessage(language.getFormattedString("command.llm.error")
 					.addParam("error", exception.getMessage()).build());
 		}
-	}
+    }
 
 	private String[] splitToChunks(String response, int chunkSize) {
 		int length = response.length();
