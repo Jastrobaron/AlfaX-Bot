@@ -5,9 +5,9 @@ import discord4j.core.object.entity.User;
 import org.json.simple.JSONObject;
 import org.json.simple.parser.JSONParser;
 import org.json.simple.parser.ParseException;
-import xyz.rtsvk.alfax.util.guildstate.GuildState;
+import xyz.rtsvk.alfax.guildstate.GuildState;
 import xyz.rtsvk.alfax.commands.ICommand;
-import xyz.rtsvk.alfax.util.chatcontext.IChatContext;
+import xyz.rtsvk.alfax.chatcontext.IChatContext;
 import xyz.rtsvk.alfax.util.text.MessageManager;
 
 import java.io.*;

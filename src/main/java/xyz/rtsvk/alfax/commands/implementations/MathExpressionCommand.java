@@ -2,9 +2,9 @@ package xyz.rtsvk.alfax.commands.implementations;
 
 import discord4j.core.GatewayDiscordClient;
 import discord4j.core.object.entity.User;
-import xyz.rtsvk.alfax.util.guildstate.GuildState;
+import xyz.rtsvk.alfax.guildstate.GuildState;
 import xyz.rtsvk.alfax.commands.ICommand;
-import xyz.rtsvk.alfax.util.chatcontext.IChatContext;
+import xyz.rtsvk.alfax.chatcontext.IChatContext;
 import xyz.rtsvk.alfax.util.text.MessageManager;
 
 import java.util.ArrayList;
@@ -208,25 +208,16 @@ public class MathExpressionCommand implements ICommand {
 	}
 
 	private boolean isOperator(char c) {
-		return List.of('+', '-', '×', '*', '÷', '/', '%', '^').contains(c);
+		return getPriority(c) > 0;
 	}
 
 	private int getPriority(char c) {
-		switch (c) {
-			case '+':
-			case '-':
-				return 1;
-			case '*':
-			case '/':
-			case '%':
-			case '×':
-			case '÷':
-				return 2;
-			case '^':
-				return 3;
-			default:
-				return 0;
-		}
+        return switch (c) {
+            case '+', '-' -> 1;
+            case '*', '/', '%', '×', '÷' -> 2;
+            case '^' -> 3;
+            default -> 0;
+        };
 	}
 
 	@Override

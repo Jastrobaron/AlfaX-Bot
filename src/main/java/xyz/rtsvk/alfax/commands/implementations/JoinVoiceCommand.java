@@ -2,12 +2,11 @@ package xyz.rtsvk.alfax.commands.implementations;
 
 import discord4j.core.GatewayDiscordClient;
 import discord4j.core.object.VoiceState;
-import discord4j.core.object.entity.Member;
 import discord4j.core.object.entity.User;
-import discord4j.core.object.entity.channel.VoiceChannel;
-import xyz.rtsvk.alfax.util.guildstate.GuildState;
+import reactor.core.publisher.Mono;
+import xyz.rtsvk.alfax.guildstate.GuildState;
 import xyz.rtsvk.alfax.commands.ICommand;
-import xyz.rtsvk.alfax.util.chatcontext.IChatContext;
+import xyz.rtsvk.alfax.chatcontext.IChatContext;
 import xyz.rtsvk.alfax.util.text.MessageManager;
 
 import java.util.List;
@@ -20,25 +19,15 @@ public class JoinVoiceCommand implements ICommand {
 			return;
 		}
 
-		Member member = user.asMember(guildState.getGuildId()).block();
-		if (member == null) {
-			chat.sendMessage(language.getMessage("command.join-voice.user-not-found"));
-			return;
-		}
-
-		VoiceState state = member.getVoiceState().block();
-		if (state == null) {
-			chat.sendMessage(language.getMessage("command.join-voice.not-in-voice"));
-			return;
-		}
-
-		VoiceChannel voiceChannel = state.getChannel().block();
-		if (voiceChannel == null) {
-			chat.sendMessage(language.getMessage("command.join-voice.not-in-voice"));
-			return;
-		}
-
-        guildState.joinVoiceChannel(voiceChannel);
+		user.asMember(guildState.getGuildId())
+				.switchIfEmpty(Mono.fromRunnable(() ->
+						chat.sendMessage(language.getMessage("command.join-voice.user-not-found"))))
+				.flatMap(member -> member.getVoiceState()
+						.flatMap(VoiceState::getChannel)
+						.switchIfEmpty(Mono.fromRunnable(() ->
+								chat.sendMessage(language.getMessage("command.join-voice.not-in-voice")))))
+				.doOnNext(guildState::joinVoiceChannel)
+				.block();
 	}
 
 	@Override

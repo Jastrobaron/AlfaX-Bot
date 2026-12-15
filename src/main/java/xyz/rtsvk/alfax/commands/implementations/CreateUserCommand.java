@@ -3,10 +3,10 @@ package xyz.rtsvk.alfax.commands.implementations;
 import discord4j.core.GatewayDiscordClient;
 import discord4j.core.object.entity.User;
 import discord4j.core.object.entity.channel.PrivateChannel;
-import xyz.rtsvk.alfax.util.guildstate.GuildState;
+import xyz.rtsvk.alfax.guildstate.GuildState;
 import xyz.rtsvk.alfax.commands.ICommand;
-import xyz.rtsvk.alfax.util.storage.Database;
-import xyz.rtsvk.alfax.util.chatcontext.IChatContext;
+import xyz.rtsvk.alfax.storage.Database;
+import xyz.rtsvk.alfax.chatcontext.IChatContext;
 import xyz.rtsvk.alfax.util.text.MessageManager;
 import xyz.rtsvk.alfax.util.text.TextUtils;
 

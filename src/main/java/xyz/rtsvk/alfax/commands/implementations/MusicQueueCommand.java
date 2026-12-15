@@ -4,11 +4,10 @@ import com.sedmelluq.discord.lavaplayer.track.AudioTrack;
 import discord4j.core.GatewayDiscordClient;
 import discord4j.core.object.entity.User;
 import xyz.rtsvk.alfax.commands.ICommand;
-import xyz.rtsvk.alfax.util.chatcontext.IChatContext;
-import xyz.rtsvk.alfax.util.guildstate.GuildState;
+import xyz.rtsvk.alfax.chatcontext.IChatContext;
+import xyz.rtsvk.alfax.guildstate.GuildState;
 import xyz.rtsvk.alfax.util.lavaplayer.LavaPlayerUtils;
 import xyz.rtsvk.alfax.util.text.MessageManager;
-import xyz.rtsvk.alfax.util.text.TextUtils;
 
 import java.util.ArrayList;
 import java.util.List;

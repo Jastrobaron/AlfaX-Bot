@@ -1,6 +1,6 @@
 package xyz.rtsvk.alfax.util.text;
 
-import xyz.rtsvk.alfax.util.storage.FileManager;
+import xyz.rtsvk.alfax.storage.FileManager;
 import xyz.rtsvk.alfax.util.Logger;
 
 import java.io.FileInputStream;

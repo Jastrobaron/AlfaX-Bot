@@ -4,8 +4,8 @@ import com.sedmelluq.discord.lavaplayer.player.AudioLoadResultHandler;
 import com.sedmelluq.discord.lavaplayer.tools.FriendlyException;
 import com.sedmelluq.discord.lavaplayer.track.AudioPlaylist;
 import com.sedmelluq.discord.lavaplayer.track.AudioTrack;
-import xyz.rtsvk.alfax.util.guildstate.GuildState;
-import xyz.rtsvk.alfax.util.chatcontext.IChatContext;
+import xyz.rtsvk.alfax.guildstate.GuildState;
+import xyz.rtsvk.alfax.chatcontext.IChatContext;
 import xyz.rtsvk.alfax.util.text.MessageManager;
 
 public class AudioLoadResultHandlerImpl implements AudioLoadResultHandler {

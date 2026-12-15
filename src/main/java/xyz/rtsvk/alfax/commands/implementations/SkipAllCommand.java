@@ -3,8 +3,8 @@ package xyz.rtsvk.alfax.commands.implementations;
 import discord4j.core.GatewayDiscordClient;
 import discord4j.core.object.entity.User;
 import xyz.rtsvk.alfax.commands.ICommand;
-import xyz.rtsvk.alfax.util.chatcontext.IChatContext;
-import xyz.rtsvk.alfax.util.guildstate.GuildState;
+import xyz.rtsvk.alfax.chatcontext.IChatContext;
+import xyz.rtsvk.alfax.guildstate.GuildState;
 import xyz.rtsvk.alfax.util.lavaplayer.TrackScheduler;
 import xyz.rtsvk.alfax.util.text.MessageManager;
 

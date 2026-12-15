@@ -6,9 +6,9 @@ import com.sedmelluq.discord.lavaplayer.tools.FriendlyException;
 import com.sedmelluq.discord.lavaplayer.track.AudioTrack;
 import com.sedmelluq.discord.lavaplayer.track.AudioTrackEndReason;
 import discord4j.core.object.entity.User;
-import xyz.rtsvk.alfax.util.chatcontext.IChatContext;
-import xyz.rtsvk.alfax.util.guildstate.GuildState;
-import xyz.rtsvk.alfax.util.storage.Database;
+import xyz.rtsvk.alfax.chatcontext.IChatContext;
+import xyz.rtsvk.alfax.guildstate.GuildState;
+import xyz.rtsvk.alfax.storage.Database;
 import xyz.rtsvk.alfax.util.text.MessageManager;
 
 import java.util.LinkedList;
