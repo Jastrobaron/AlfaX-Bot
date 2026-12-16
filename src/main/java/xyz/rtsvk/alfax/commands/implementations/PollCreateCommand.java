@@ -1,10 +1,10 @@
 package xyz.rtsvk.alfax.commands.implementations;
 
 import discord4j.core.GatewayDiscordClient;
+import discord4j.core.object.emoji.Emoji;
 import discord4j.core.object.entity.Message;
 import discord4j.core.object.entity.User;
 import discord4j.core.object.entity.channel.PrivateChannel;
-import discord4j.core.object.reaction.ReactionEmoji;
 import discord4j.discordjson.json.EmojiData;
 import xyz.rtsvk.alfax.guildstate.GuildState;
 import xyz.rtsvk.alfax.commands.ICommand;
@@ -43,7 +43,7 @@ public class PollCreateCommand implements ICommand {
 					.build();
 
 			Message message = chat.sendMessage(poll.toString());
-			message.addReaction(ReactionEmoji.of(data)).block();
+			message.addReaction(Emoji.of(data)).block();
 		}
 	}
 

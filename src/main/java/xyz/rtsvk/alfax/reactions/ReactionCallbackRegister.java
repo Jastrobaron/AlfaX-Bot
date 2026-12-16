@@ -1,6 +1,6 @@
 package xyz.rtsvk.alfax.reactions;
 
-import discord4j.core.object.reaction.ReactionEmoji;
+import discord4j.core.object.emoji.Emoji;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -18,7 +18,7 @@ public class ReactionCallbackRegister {
 		this.callbacks.add(reactionCallback);
 	}
 
-	public Optional<IReactionCallback> getReactionCallback(ReactionEmoji emoji) {
+	public Optional<IReactionCallback> getReactionCallback(Emoji emoji) {
 		return this.callbacks.stream().filter(e -> e.getEmoji().equals(emoji)).findFirst();
 	}
 }

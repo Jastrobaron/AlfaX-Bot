@@ -5,10 +5,10 @@ import discord4j.core.DiscordClient;
 import discord4j.core.GatewayDiscordClient;
 import discord4j.core.event.domain.message.MessageCreateEvent;
 import discord4j.core.event.domain.message.ReactionAddEvent;
+import discord4j.core.object.emoji.Emoji;
 import discord4j.core.object.entity.Message;
 import discord4j.core.object.entity.User;
 import discord4j.core.object.entity.channel.MessageChannel;
-import discord4j.core.object.reaction.ReactionEmoji;
 import xyz.rtsvk.alfax.commands.CommandAdapter;
 import xyz.rtsvk.alfax.services.active.ServiceManager;
 import xyz.rtsvk.alfax.guildstate.GuildState;
@@ -225,7 +225,7 @@ public class Main {
 
 		gateway.on(ReactionAddEvent.class).subscribe(event -> {
 			try {
-				ReactionEmoji emoji = event.getEmoji();
+				Emoji emoji = event.getEmoji();
 				Optional<IReactionCallback> cb = rce.getReactionCallback(emoji);
 				if (cb.isEmpty()) {
 					return;

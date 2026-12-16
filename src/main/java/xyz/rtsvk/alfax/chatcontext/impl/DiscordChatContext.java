@@ -6,6 +6,7 @@ import discord4j.core.object.entity.channel.MessageChannel;
 import discord4j.core.object.entity.channel.PrivateChannel;
 import discord4j.core.spec.EmbedCreateSpec;
 import discord4j.core.spec.MessageCreateMono;
+import discord4j.discordjson.json.MessageReferenceData;
 import xyz.rtsvk.alfax.chatcontext.IChatContext;
 
 import java.util.concurrent.Executors;
@@ -92,6 +93,10 @@ public class DiscordChatContext implements IChatContext {
 	}
 
 	private MessageCreateMono message(Snowflake reference) {
-		return this.discordChannel.createMessage().withMessageReference(reference);
+		MessageReferenceData referenceData = MessageReferenceData.builder()
+				.channelId(this.discordChannel.getId().asLong())
+				.messageId(reference.asLong())
+				.build();
+		return this.discordChannel.createMessage().withMessageReference(referenceData);
 	}
 }

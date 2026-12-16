@@ -3,7 +3,7 @@ package xyz.rtsvk.alfax.guildstate;
 import com.sedmelluq.discord.lavaplayer.player.AudioPlayer;
 import discord4j.common.util.Snowflake;
 import discord4j.core.object.entity.Member;
-import discord4j.core.object.entity.channel.VoiceChannel;
+import discord4j.core.object.entity.channel.AudioChannel;
 import discord4j.voice.AudioProvider;
 import discord4j.voice.VoiceConnection;
 import xyz.rtsvk.alfax.chatcontext.IChatContext;
@@ -26,13 +26,13 @@ public class GuildState {
     /** Audio provider */
     private final AudioProvider audioProvider;
     /** Bot represented as a member, cached in order to not destroy Discord API */
-    private Member botMember;
+    private final Member botMember;
     /** Last chat of the guild the bot received a command from */
     private IChatContext lastCommandChat;
     /** Voice connection object */
     private VoiceConnection voiceConnection;
     /** Voice channel the bot is currently active in */
-    private VoiceChannel voiceChannel;
+    private AudioChannel voiceChannel;
 
     /**
      * Constructor
@@ -53,7 +53,7 @@ public class GuildState {
      * Join the voice channel. Leaves if in another voice channel.
      * @param voiceChannel to join
      */
-    public synchronized void joinVoiceChannel(VoiceChannel voiceChannel) {
+    public synchronized void joinVoiceChannel(AudioChannel voiceChannel) {
         if (isVoiceConnected() && !voiceChannel.equals(this.voiceChannel)) {
             leaveVoiceChannel();
         }

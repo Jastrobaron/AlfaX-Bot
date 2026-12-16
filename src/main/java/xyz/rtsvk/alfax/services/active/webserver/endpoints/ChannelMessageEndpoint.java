@@ -4,6 +4,7 @@ import discord4j.common.util.Snowflake;
 import discord4j.core.GatewayDiscordClient;
 import discord4j.core.object.entity.channel.MessageChannel;
 import discord4j.core.spec.MessageCreateMono;
+import discord4j.discordjson.json.MessageReferenceData;
 import xyz.rtsvk.alfax.storage.Database;
 import xyz.rtsvk.alfax.services.active.webserver.IEndpoint;
 import xyz.rtsvk.alfax.services.active.webserver.Request;
@@ -19,9 +20,16 @@ public class ChannelMessageEndpoint implements IEndpoint {
 
 		try {
 			MessageChannel channel = (MessageChannel) client.getChannelById(Snowflake.of(channelID)).block();
+			if (channel == null) {
+				return ActionResult.notFound("Channel with ID %s was not found!".formatted(channelID));
+			}
 			MessageCreateMono msgCreation = channel.createMessage(msg);
 			if (request.hasProperty("ref")) {
-				msgCreation = msgCreation.withMessageReference(Snowflake.of(request.getPropertyAsString("ref")));
+				String refMessageId = request.getPropertyAsString("ref");
+				msgCreation = msgCreation.withMessageReference(MessageReferenceData.builder()
+						.channelId(channelID)
+						.messageId(refMessageId)
+						.build());
 			}
 			msgCreation.block();
 		} catch (Exception e) {
